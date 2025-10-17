@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance Tracker</title>
+
+  <!-- React and Babel CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background-color: #f7f7f7;
+    }
+    .container {
+      display: inline-block;
+      background: white;
+      padding: 20px 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    .student {
+      margin: 10px 0;
+      font-size: 18px;
+    }
+    h2 {
+      color: #333;
+    }
+    h3 {
+      color: #0066cc;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    function AttendanceTracker() {
+      const students = ["Ravi", "Tejaswini", "Priya", "Kiran", "Anil"];
+      const [attendance, setAttendance] = React.useState(
+        Array(students.length).fill(false)
+      );
+
+      const handleCheck = (index) => {
+        const updated = [...attendance];
+        updated[index] = !updated[index];
+        setAttendance(updated);
+      };
+
+      const presentCount = attendance.filter(Boolean).length;
+
+      return (
+        <div className="container">
+          <h2>🎓 Attendance Tracker</h2>
+          {students.map((student, index) => (
+            <div key={index} className="student">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={attendance[index]}
+                  onChange={() => handleCheck(index)}
+                />{" "}
+                {student}
+              </label>
+            </div>
+          ))}
+          <h3>Total Present: {presentCount}</h3>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<AttendanceTracker />);
+  </script>
+</body>
+</html>
